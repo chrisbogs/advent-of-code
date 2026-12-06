@@ -20,7 +20,7 @@ namespace Server.Controllers
         /// <summary>
         /// Gets the puzzle input for a specific year and day.
         /// </summary>
-        /// <param name="year">The puzzle year (2015-2025)</param>
+        /// <param name="year">The puzzle year (2015-2026)</param>
         /// <param name="day">The puzzle day (1-25)</param>
         /// <response code="200">Returns the puzzle input lines</response>
         /// <response code="404">Puzzle input file not found</response>
@@ -31,10 +31,10 @@ namespace Server.Controllers
         {
             try
             {
-                if (year < 2015 || year > 2025 || day < 1 || day > 25)
+                if (year < 2015 || year > 2026 || day < 1 || day > 25)
                 {
                     _logger.LogWarning("Invalid input parameters: year={Year}, day={Day}", year, day);
-                    return BadRequest(new { error = "Invalid parameters. Year must be 2015-2025, day 1-25." });
+                    return BadRequest(new { error = "Invalid parameters. Year must be 2015-2026, day 1-25." });
                 }
 
                 _logger.LogInformation("Retrieving puzzle input for {Year} day {Day}", year, day);

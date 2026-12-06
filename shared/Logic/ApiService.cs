@@ -15,8 +15,8 @@ namespace AdventOfCodeShared.Logic
 
         public async Task<string> GetResult(int year, int day, int part)
         {
-            if (year < 2015 || year > 2025)
-                throw new ArgumentOutOfRangeException(nameof(year), "Year must be between 2015 and 2025");
+            if (year < 2015 || year > 2026)
+                throw new ArgumentOutOfRangeException(nameof(year), "Year must be between 2015 and 2026");
             if (day < 1 || day > 25)
                 throw new ArgumentOutOfRangeException(nameof(day), "Day must be between 1 and 25");
             if (part != 1 && part != 2)
