@@ -30,8 +30,8 @@ export const fetchDayPart = async (year: number, day: number, part: 1 | 2): Prom
     return result
   } catch (err) {
     if (axios.isAxiosError(err)) {
-        throw new Error(`Failed to fetch day ${day} part ${part} for ${year}: ${err.message}`, { cause: err })
+        throw new Error(`Failed to fetch day ${day} part ${part} for ${year}: ${err.message}`)
     }
-      throw new Error(`Failed to fetch day ${day} part ${part} for ${year}`, { cause: err })
+      throw new Error(`Failed to fetch day ${day} part ${part} for ${year}`)
   }
 }

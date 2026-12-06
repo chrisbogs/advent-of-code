@@ -24,7 +24,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "Advent of Code Server",
         Version = "v1",
-        Description = "API for retrieving Advent of Code puzzle solutions (2015-2025)"
+        Description = "API for retrieving Advent of Code puzzle solutions (2015-2026)"
     });
 });
 

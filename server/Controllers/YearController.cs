@@ -44,11 +44,11 @@ namespace Server.Controllers
         /// <summary>
         /// Gets the solution for a specific puzzle.
         /// </summary>
-        /// <param name="year">The puzzle year (2015-2025)</param>
+        /// <param name="year">The puzzle year (2015-2026)</param>
         /// <param name="day">The puzzle day (1-25)</param>
         /// <param name="part">The puzzle part (1-2)</param>
         /// <response code="200">Returns the puzzle solution result</response>
-        /// <response code="400">Invalid puzzle parameters (year must be 2015-2025, day 1-25, part 1-2)</response>
+        /// <response code="400">Invalid puzzle parameters (year must be 2015-2026, day 1-25, part 1-2)</response>
         /// <response code="404">Puzzle input file not found</response>
         /// <response code="500">Error computing the solution</response>
         [HttpGet("{year:int}/{day:int}/{part:int}")]
@@ -60,7 +60,7 @@ namespace Server.Controllers
                 if (!_solutionService.IsValidPuzzle(year, day, part))
                 {
                     _logger?.LogWarning("Invalid puzzle parameters: year={Year}, day={Day}, part={Part}", year, day, part);
-                    return BadRequest(new { error = "Invalid puzzle parameters. Year must be 2015-2025, day 1-25, part 1-2." });
+                    return BadRequest(new { error = "Invalid puzzle parameters. Year must be 2015-2026, day 1-25, part 1-2." });
                 }
 
                 var result = await _solutionService.GetSolutionAsync(year, day, part);

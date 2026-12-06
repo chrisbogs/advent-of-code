@@ -4,10 +4,10 @@ import { useYearData } from './hooks/useYearData'
 import styles from './App.module.css'
 
 function App() {
-    const [selectedYear, setSelectedYear] = useState<number>(2023)
+    const [selectedYear, setSelectedYear] = useState<number>(2026)
     const { data: yearData, isLoading, error } = useYearData(selectedYear)
 
-  const years = Array.from({ length: 11 }, (_, i) => 2025 - i)
+  const years = Array.from({ length: 12 }, (_, i) => 2026 - i)
 
   return (
       <div className={styles.app}>

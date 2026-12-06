@@ -15,7 +15,7 @@ namespace Server.Services
         /// <summary>
         /// Gets the solution result for a given year, day, and part.
         /// </summary>
-        /// <param name="year">The puzzle year (2015-2025)</param>
+        /// <param name="year">The puzzle year (2015-2026)</param>
         /// <param name="day">The puzzle day (1-25)</param>
         /// <param name="part">The puzzle part (1-2)</param>
         /// <returns>The solution result as a string</returns>
@@ -36,7 +36,7 @@ namespace Server.Services
         private readonly ILogger<SolutionService> _logger;
 
         // Supported years in the solution
-        private static readonly HashSet<int> SupportedYears = new() { 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 };
+        private static readonly HashSet<int> SupportedYears = new() { 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 };
 
         public SolutionService(IInputRetriever inputRetriever, ILogger<SolutionService> logger)
         {
@@ -54,7 +54,7 @@ namespace Server.Services
             if (!IsValidPuzzle(year, day, part))
             {
                 _logger.LogWarning("Invalid puzzle parameters: year={Year}, day={Day}, part={Part}", year, day, part);
-                throw new ArgumentException($"Invalid puzzle parameters: year must be between 2015-2025, day 1-25, part 1-2");
+                throw new ArgumentException($"Invalid puzzle parameters: year must be between 2015-2026, day 1-25, part 1-2");
             }
 
             try
@@ -64,6 +64,7 @@ namespace Server.Services
 
                 var result = year switch
                 {
+                    2026 => ExecuteYear2026(day, part, input),
                     2025 => ExecuteYear2025(day, part, input),
                     2024 => ExecuteYear2024(day, part, input),
                     2023 => ExecuteYear2023(day, part, input),
@@ -89,6 +90,36 @@ namespace Server.Services
         }
 
         #region Year Executors
+
+        private static string ExecuteYear2026(int day, int part, string[] input) => day switch
+        {
+            1 => part switch { 1 => TwentyTwentySix.Day1Part1(input).ToString(), 2 => TwentyTwentySix.Day1Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            2 => part switch { 1 => TwentyTwentySix.Day2Part1(input).ToString(), 2 => TwentyTwentySix.Day2Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            3 => part switch { 1 => TwentyTwentySix.Day3Part1(input).ToString(), 2 => TwentyTwentySix.Day3Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            4 => part switch { 1 => TwentyTwentySix.Day4Part1(input).ToString(), 2 => TwentyTwentySix.Day4Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            5 => part switch { 1 => TwentyTwentySix.Day5Part1(input).ToString(), 2 => TwentyTwentySix.Day5Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            6 => part switch { 1 => TwentyTwentySix.Day6Part1(input).ToString(), 2 => TwentyTwentySix.Day6Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            7 => part switch { 1 => TwentyTwentySix.Day7Part1(input).ToString(), 2 => TwentyTwentySix.Day7Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            8 => part switch { 1 => TwentyTwentySix.Day8Part1(input).ToString(), 2 => TwentyTwentySix.Day8Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            9 => part switch { 1 => TwentyTwentySix.Day9Part1(input).ToString(), 2 => TwentyTwentySix.Day9Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            10 => part switch { 1 => TwentyTwentySix.Day10Part1(input).ToString(), 2 => TwentyTwentySix.Day10Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            11 => part switch { 1 => TwentyTwentySix.Day11Part1(input).ToString(), 2 => TwentyTwentySix.Day11Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            12 => part switch { 1 => TwentyTwentySix.Day12Part1(input).ToString(), 2 => TwentyTwentySix.Day12Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            13 => part switch { 1 => TwentyTwentySix.Day13Part1(input).ToString(), 2 => TwentyTwentySix.Day13Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            14 => part switch { 1 => TwentyTwentySix.Day14Part1(input).ToString(), 2 => TwentyTwentySix.Day14Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            15 => part switch { 1 => TwentyTwentySix.Day15Part1(input).ToString(), 2 => TwentyTwentySix.Day15Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            16 => part switch { 1 => TwentyTwentySix.Day16Part1(input).ToString(), 2 => TwentyTwentySix.Day16Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            17 => part switch { 1 => TwentyTwentySix.Day17Part1(input).ToString(), 2 => TwentyTwentySix.Day17Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            18 => part switch { 1 => TwentyTwentySix.Day18Part1(input).ToString(), 2 => TwentyTwentySix.Day18Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            19 => part switch { 1 => TwentyTwentySix.Day19Part1(input).ToString(), 2 => TwentyTwentySix.Day19Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            20 => part switch { 1 => TwentyTwentySix.Day20Part1(input).ToString(), 2 => TwentyTwentySix.Day20Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            21 => part switch { 1 => TwentyTwentySix.Day21Part1(input).ToString(), 2 => TwentyTwentySix.Day21Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            22 => part switch { 1 => TwentyTwentySix.Day22Part1(input).ToString(), 2 => TwentyTwentySix.Day22Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            23 => part switch { 1 => TwentyTwentySix.Day23Part1(input).ToString(), 2 => TwentyTwentySix.Day23Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            24 => part switch { 1 => TwentyTwentySix.Day24Part1(input).ToString(), 2 => TwentyTwentySix.Day24Part2(input).ToString(), _ => throw new ArgumentException("Invalid part") },
+            25 => part switch { 1 => TwentyTwentySix.Day25Part1(input).ToString(), _ => throw new ArgumentException("Day 25 part 2 does not exist") },
+            _ => throw new ArgumentException($"Day {day} is not supported")
+        };
 
         private static string ExecuteYear2025(int day, int part, string[] input) => day switch
         {
