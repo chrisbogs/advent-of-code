@@ -3,8 +3,7 @@ import styles from './YearResults.module.css'
 
 interface Day {
   day: number;
-  part1: string;
-  part2: string;
+  input: string[] | null;
 }
 
 interface YearResultsProps {
@@ -20,7 +19,7 @@ function YearResults({ year, days }: YearResultsProps) {
           <h2 className={styles.title}>Year {year}</h2>
           <div className={styles.resultsGrid}>
         {sortedDays.map((day) => (
-          <DayResult key={day.day} day={day.day} part1={day.part1} part2={day.part2} />
+          <DayResult key={day.day} day={day.day} input={day.input} />
         ))}
       </div>
           {days.length === 0 && <p className={styles.noResults}>No results available for this year.</p>}

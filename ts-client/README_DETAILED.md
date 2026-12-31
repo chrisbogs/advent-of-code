@@ -31,8 +31,8 @@ ts-client/
 
 ### Prerequisites
 
-- Node.js 16+ and npm/yarn installed
-- Backend server running on `http://localhost:8885`
+- Node.js 20+ and npm installed
+- NestJS backend server running on `http://localhost:8885`
 
 ### Installation & Development
 
@@ -84,7 +84,7 @@ npm run lint
 Create a `.env.local` file in the `ts-client` directory to customize settings:
 
 ```env
-VITE_API_URL=http://your-server:5000/api
+VITE_API_URL=http://your-server:8885
 ```
 
 The `.env.local` file is included in `.gitignore` and won't be committed.

@@ -11,7 +11,11 @@ function App() {
 
   return (
       <div className={styles.app}>
-          <h1>Advent of Code Solutions</h1>
+          <h1>Advent of Code Puzzle Inputs</h1>
+          <p>
+              Solution results will be available after the solvers are migrated
+              to NestJS.
+          </p>
 
           <nav className={styles.yearSelector}>
               {years.map((year) => (

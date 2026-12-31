@@ -5,7 +5,8 @@
 This project contains:
 - **Blazor WebAssembly Client** (`/client`) - C# UI component-based frontend
 - **TypeScript/React Client** (`/ts-client`) - Modern TypeScript/React frontend (NEW!)
-- **ASP.NET Core Backend** (`/server`) - REST API server
+- **NestJS Backend** (`/server`) - Node.js REST API scaffold
+- **Legacy ASP.NET Core Backend** (`/server-dotnet`) - Existing C# API and solver integration
 - **Shared Logic** (`/shared`) - Puzzle solutions and utilities
 - **Tests** (`/tests`) - Unit tests
 
@@ -33,10 +34,19 @@ The app will be available at `http://localhost:3000`
 
 From the `/server` folder:
 ```bash
-dotnet run
+npm install
+npm run start:dev
 ```
 
-Server will be available at `http://localhost:5000`
+Server will be available at `http://localhost:8885`
+
+The NestJS API preserves the existing `GET /Year/:year/:day/:part` and
+`GET /api/FileReader/:year/:day` routes. Puzzle input retrieval is available;
+solution requests return `501 Not Implemented` until the C# puzzle solvers are
+migrated.
+
+The previous ASP.NET Core server is retained in `/server-dotnet` for reference
+and compatibility with the existing .NET tests.
 
 ### Run Tests
 
@@ -46,9 +56,10 @@ dotnet test
 
 ## Quick Start
 
-1. Start the backend server (from `/server`):
+1. Start the NestJS backend (from `/server`):
    ```bash
-   dotnet run
+   npm install
+   npm run start:dev
    ```
 
 2. Start the TypeScript client (from `/ts-client`):
@@ -63,4 +74,4 @@ dotnet test
 
 For detailed information about each component, see their respective README files:
 - `ts-client/README.md` - TypeScript client documentation
-- Server API controllers - See `/server/Controllers`
+- NestJS API controllers - See `/server/src`
