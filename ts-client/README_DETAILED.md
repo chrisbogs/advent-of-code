@@ -4,7 +4,9 @@ A modern TypeScript/React client for the Advent of Code solution viewer, built w
 
 ## Overview
 
-This is an alternative to the Blazor WebAssembly client, providing a lightweight, fast TypeScript/React-based interface for browsing Advent of Code solutions.
+This is the supported client for browsing Advent of Code solutions. The legacy
+Blazor WebAssembly client is deprecated and retained only in
+`client-dotnet-obsolete`.
 
 ## Project Structure
 

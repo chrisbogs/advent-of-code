@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\server-dotnet\Server.csproj" />
+    <ProjectReference Include="..\server-dotnet-obsolete\Server.csproj" />
   </ItemGroup>
 
 </Project>

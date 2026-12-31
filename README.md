@@ -3,24 +3,18 @@
 ## Architecture
 
 This project contains:
-- **Blazor WebAssembly Client** (`/client`) - C# UI component-based frontend
-- **TypeScript/React Client** (`/ts-client`) - Modern TypeScript/React frontend (NEW!)
+- **TypeScript/React Client** (`/ts-client`) - TypeScript/React frontend
 - **NestJS Backend** (`/server`) - Node.js REST API scaffold
-- **Legacy ASP.NET Core Backend** (`/server-dotnet`) - Existing C# API and solver integration
-- **Shared Logic** (`/shared`) - Puzzle solutions and utilities
-- **Tests** (`/tests`) - Unit tests
+
+- **Deprecated**
+    - **.NET Applications** (`/client-dotnet-obsolete`, `/server-dotnet-obsolete`) - Retained for reference only
+    - **Shared Logic** (`/shared`) - Puzzle solutions and utilities
+    - **Tests** (`/tests`) - Unit tests
 
 ## Running the Application
 ### 2025 was done in Go
 
-### Option 1: Blazor Client
-
-From the `/client` folder:
-```bash
-dotnet run
-```
-
-### Option 2: TypeScript Client (Recommended)
+### TypeScript Client
 
 From the `/ts-client` folder:
 ```bash
@@ -45,13 +39,15 @@ The NestJS API preserves the existing `GET /Year/:year/:day/:part` and
 solution requests return `501 Not Implemented` until the C# puzzle solvers are
 migrated.
 
-The previous ASP.NET Core server is retained in `/server-dotnet` for reference
-and compatibility with the existing .NET tests.
+The Blazor WebAssembly client and previous ASP.NET Core server are deprecated.
+They remain under `client-dotnet-obsolete` and `server-dotnet-obsolete` for
+historical reference and are not part of the supported application.
 
 ### Run Tests
 
+From the `/server` folder:
 ```bash
-dotnet test
+npm test
 ```
 
 ## Quick Start
