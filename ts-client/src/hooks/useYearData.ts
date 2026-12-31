@@ -1,10 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { fetchDayPart } from '../services/api'
+import { fetchPuzzleInput } from '../services/api'
 
 interface Day {
   day: number;
-  part1: string;
-  part2: string;
+  input: string[] | null;
 }
 
 interface YearData {
@@ -13,17 +12,13 @@ interface YearData {
 }
 
 const fetchYearData = async (year: number): Promise<YearData> => {
-  const days: Day[] = []
-  for (let day = 1; day <= 25; day++) {
-    try {
-      const part1 = await fetchDayPart(year, day, 1)
-      const part2 = await fetchDayPart(year, day, 2)
-      days.push({ day, part1, part2 })
-    } catch {
-      // If fetch fails for a day, push empty results
-      days.push({ day, part1: '', part2: '' })
-    }
-  }
+  const days = await Promise.all(
+    Array.from({ length: 25 }, async (_, index): Promise<Day> => {
+      const day = index + 1
+      return { day, input: await fetchPuzzleInput(year, day) }
+    }),
+  )
+
   return { year, days }
 }
 

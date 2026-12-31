@@ -20,8 +20,8 @@ src/
 
 ### Prerequisites
 
-- Node.js 16+ and npm/yarn
-- Running backend server on `http://localhost:5000`
+- Node.js 20+ and npm
+- Running NestJS backend server on `http://localhost:8885`
 
 ### Installation
 
@@ -35,7 +35,8 @@ npm install
 npm run dev
 ```
 
-The client will be available at `http://localhost:3000` with API proxy to `http://localhost:5000`.
+The client will be available at `http://localhost:3000`. Vite proxies API
+requests to the NestJS server at `http://localhost:8885`.
 
 ### Build
 
@@ -51,10 +52,10 @@ npm run preview
 
 ## Environment Variables
 
-Create a `.env.local` file to override the API URL:
+Create a `.env.local` file to set the API origin when not using the Vite proxy:
 
 ```
-VITE_API_URL=http://your-server:5000/api
+VITE_API_URL=http://your-server:8885
 ```
 
 ## Features
@@ -66,7 +67,9 @@ VITE_API_URL=http://your-server:5000/api
 
 ## API Integration
 
-The client communicates with the backend through the following endpoints:
+The client retrieves puzzle inputs through the following endpoint:
 
-- `GET /api/year` - Fetch all years
-- `GET /api/year/{year}` - Fetch specific year results
+- `GET /api/FileReader/{year}/{day}` - Fetch input lines for a puzzle day
+
+Solution requests are not used yet because puzzle solvers have not been
+migrated to NestJS.
