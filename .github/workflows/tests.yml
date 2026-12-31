@@ -1,36 +1,13 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
-name: .NET and NestJS
+name: NestJS
 
 on:
   pull_request:
     paths:
-      - "**.cs"
       - "server/**"
-      - "server-dotnet/**"
-      - "tests/**"
-      - "shared/**"
       - ".github/workflows/tests.yml"
     branches: [master]
 
 jobs:
-  build:
-    runs-on: windows-latest
-
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10
-      - name: Install dependencies
-        run: dotnet restore --no-cache
-      - name: Build
-        run: dotnet build --no-restore
-      - name: Test
-        run: dotnet test --no-restore --verbosity normal
-
   nestjs:
     runs-on: ubuntu-latest
 
