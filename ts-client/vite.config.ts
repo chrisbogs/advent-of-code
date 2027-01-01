@@ -10,7 +10,11 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8885',
         changeOrigin: true,
-      }
+      },
+      '/Year': {
+        target: 'http://localhost:8885',
+        changeOrigin: true,
+      },
     }
   }
 })

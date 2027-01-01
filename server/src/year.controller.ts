@@ -1,34 +1,17 @@
-import {
-  BadRequestException,
-  Controller,
-  Get,
-  NotImplementedException,
-  Param,
-  ParseIntPipe,
-} from '@nestjs/common';
+import { Controller, Get, Header, Param, ParseIntPipe } from '@nestjs/common';
+import { SolutionService } from './solution.service';
 
 @Controller('Year')
 export class YearController {
+  constructor(private readonly solutionService: SolutionService) {}
+
   @Get(':year/:day/:part')
-  getSolution(
+  @Header('Content-Type', 'text/plain; charset=utf-8')
+  async getSolution(
     @Param('year', ParseIntPipe) year: number,
     @Param('day', ParseIntPipe) day: number,
     @Param('part', ParseIntPipe) part: number,
-  ): never {
-    if (
-      year < 2015 ||
-      year > 2026 ||
-      day < 1 ||
-      day > 25 ||
-      (part !== 1 && part !== 2)
-    ) {
-      throw new BadRequestException(
-        'Invalid puzzle parameters. Year must be 2015-2026, day 1-25, part 1-2.',
-      );
-    }
-
-    throw new NotImplementedException(
-      'Puzzle solutions are not implemented in the NestJS server yet.',
-    );
+  ): Promise<string> {
+    return this.solutionService.getSolution(year, day, part);
   }
 }

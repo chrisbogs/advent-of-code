@@ -1,19 +1,29 @@
 import styles from './DayResult.module.css'
+import type { SolutionResult } from '../services/api'
 
 interface DayResultProps {
   day: number;
-  input: string[] | null;
+  parts: { part: number; solution: SolutionResult }[];
 }
 
-function DayResult({ day, input }: DayResultProps) {
+function DayResult({ day, parts }: DayResultProps) {
   return (
-      <div className={styles.resultCard}>
+    <div className={styles.resultCard}>
       <h3>Day {day}</h3>
-      {input ? (
-        <pre className={styles.resultCode}>{input.join('\n')}</pre>
-      ) : (
-        <p className={styles.noResult}>Input unavailable</p>
-      )}
+      {parts.map(({ part, solution }) => (
+        <section key={part} className={styles.solutionPart}>
+          <h4>Part {part}</h4>
+          {solution.status === 'available' ? (
+            <pre className={styles.resultCode}>{solution.value}</pre>
+          ) : (
+            <p className={styles.noResult}>
+              {solution.status === 'input-unavailable' && 'Input unavailable'}
+              {solution.status === 'not-implemented' && 'Solution not implemented'}
+              {solution.status === 'not-applicable' && 'Not applicable'}
+            </p>
+          )}
+        </section>
+      ))}
     </div>
   )
 }

@@ -23,21 +23,36 @@ describe('NestJS API (e2e)', () => {
       .expect({ status: 'ok' });
   });
 
-  it('GET /Year/:year/:day/:part reports pending solver migration', () => {
+  it('GET /Year/:year/:day/:part returns a computed puzzle result', () => {
     return request(app.getHttpServer())
       .get('/Year/2026/1/1')
-      .expect(501)
-      .expect(({ body }) => {
-        const error: unknown = body;
-        expect(error).toMatchObject({
-          message:
-            'Puzzle solutions are not implemented in the NestJS server yet.',
-        });
+      .expect(200)
+      .expect('Content-Type', /text\/plain/)
+      .expect(({ text }) => {
+        expect(text).toBe('0');
+      });
+  });
+
+  it('GET /Year/2015/1/1 runs a migrated solver with puzzle input', () => {
+    return request(app.getHttpServer())
+      .get('/Year/2015/1/1')
+      .expect(200)
+      .expect('Content-Type', /text\/plain/)
+      .expect(({ text }) => {
+        expect(text).toMatch(/^-?\d+$/);
       });
   });
 
   it('rejects invalid puzzle parameters', () => {
     return request(app.getHttpServer()).get('/Year/2026/1/3').expect(400);
+  });
+
+  it('rejects day 25 part 2', () => {
+    return request(app.getHttpServer()).get('/Year/2026/25/2').expect(400);
+  });
+
+  it('returns not found when puzzle input is missing', () => {
+    return request(app.getHttpServer()).get('/Year/2026/13/1').expect(404);
   });
 
   it('GET /api/FileReader/:year/:day returns input lines', () => {

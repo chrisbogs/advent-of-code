@@ -5,8 +5,4 @@
     <RootNamespace>AdventOfCodeShared</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="PuzzleInput\2023\" />
-  </ItemGroup>
-
 </Project>

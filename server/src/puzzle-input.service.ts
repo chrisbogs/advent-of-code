@@ -8,7 +8,6 @@ export class PuzzleInputService {
     const filePath = resolve(
       process.cwd(),
       '..',
-      'shared',
       'PuzzleInput',
       String(year),
       `${day}.txt`,
