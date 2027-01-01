@@ -9,6 +9,7 @@ This project contains:
 - **Deprecated**
     - **.NET Applications** (`/client-dotnet-obsolete`, `/server-dotnet-obsolete`) - Retained for reference only
     - **Shared Logic** (`/shared`) - Puzzle solutions and utilities
+    - **Puzzle Inputs** (`/PuzzleInput`) - Input data organized by year
     - **Tests** (`/tests`) - Unit tests
 
 ## Running the Application
@@ -35,9 +36,9 @@ npm run start:dev
 Server will be available at `http://localhost:8885`
 
 The NestJS API preserves the existing `GET /Year/:year/:day/:part` and
-`GET /api/FileReader/:year/:day` routes. Puzzle input retrieval is available;
-solution requests return `501 Not Implemented` until the C# puzzle solvers are
-migrated.
+`GET /api/FileReader/:year/:day` routes. Ported puzzle solvers return results
+as plain text; solver methods that have not been implemented return
+`501 Not Implemented`.
 
 The Blazor WebAssembly client and previous ASP.NET Core server are deprecated.
 They remain under `client-dotnet-obsolete` and `server-dotnet-obsolete` for

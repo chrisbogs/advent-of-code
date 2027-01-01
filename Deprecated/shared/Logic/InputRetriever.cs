@@ -23,18 +23,19 @@ namespace AdventOfCodeShared.Logic
 
         public async Task<string[]> GetInput(int year, int day)
         {
-            var filePath = Path.GetFullPath(Path.Combine("..", "shared", "PuzzleInput", year.ToString(), $"{day}.txt"));
+            var directory = new DirectoryInfo(AppContext.BaseDirectory);
+            while (directory != null)
+            {
+                var filePath = Path.Combine(directory.FullName, "PuzzleInput", year.ToString(), $"{day}.txt");
+                if (File.Exists(filePath))
+                {
+                    return await filePath.ReadFile();
+                }
 
-            try
-            {
-                return await filePath.ReadFile();
+                directory = directory.Parent;
             }
-            catch (Exception)
-            {
-                // We are running tests.
-                filePath = Path.GetFullPath(Path.Combine("../../../../shared/PuzzleInput", year.ToString(), $"{day}.txt"));
-                return await filePath.ReadFile();
-            }
+
+            throw new FileNotFoundException($"Puzzle input not found for {year} day {day}.");
         }
 
         public async Task<string[]> GetInputFromUrl(string cookie, int year, int day)

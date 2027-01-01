@@ -67,9 +67,6 @@ VITE_API_URL=http://your-server:8885
 
 ## API Integration
 
-The client retrieves puzzle inputs through the following endpoint:
+The client retrieves each puzzle part's plain-text solution through:
 
-- `GET /api/FileReader/{year}/{day}` - Fetch input lines for a puzzle day
-
-Solution requests are not used yet because puzzle solvers have not been
-migrated to NestJS.
+- `GET /Year/{year}/{day}/{part}` - Fetch a computed solution
